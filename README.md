@@ -70,7 +70,39 @@ func main() {
 	}
 
 	// ============================================================
-	// 3. Manage Templates (List & Get Detail)
+	// 3. Send Notification (WhatsApp Notification)
+	// Mendukung teks langsung atau template berparameter.
+	// ============================================================
+	notifResp, err := client.Message.SendNotification(ctx, msgly.SendNotificationRequest{
+		XID:     "notif_001",
+		To:      "6281234567890",
+		Message: "Halo Budi, pesanan #INV-1029 Anda telah berhasil diproses.",
+	})
+	if err != nil {
+		log.Printf("Failed to send Notification: %v", err)
+	} else {
+		fmt.Printf("Notification Sent! ID: %s\n", notifResp.Messages.ID)
+	}
+
+	// ============================================================
+	// 4. Send Reminder (WhatsApp Reminder - Scheduled / Immediate)
+	// Jadwalkan dengan ScheduledAt (opsional) atau kirim langsung.
+	// ============================================================
+	sendAt := time.Now().Add(24 * time.Hour)
+	reminderResp, err := client.Message.SendReminder(ctx, msgly.SendReminderRequest{
+		XID:         "reminder_001",
+		To:          "6281234567890",
+		Message:     "Pengingat: Jadwal konsultasi Anda besok pukul 10:00 WIB.",
+		ScheduledAt: &sendAt,
+	})
+	if err != nil {
+		log.Printf("Failed to send Reminder: %v", err)
+	} else {
+		fmt.Printf("Reminder Queued/Scheduled! ID: %s\n", reminderResp.Messages.ID)
+	}
+
+	// ============================================================
+	// 5. Manage Templates (List & Get Detail)
 	// ============================================================
 	templates, err := client.Template.List(ctx, msgly.TemplateListParams{Page: 1, PerPage: 10})
 	if err != nil {

@@ -40,6 +40,31 @@ func (s *MessageService) SendSingle(ctx context.Context, req SendSingleRequest) 
 	return s.send(ctx, apiReq)
 }
 
+// SendNotification sends a WhatsApp notification message (supports direct message or template).
+func (s *MessageService) SendNotification(ctx context.Context, req SendNotificationRequest) (*MessageResponse, error) {
+	apiReq := MessageRequest{
+		XID:      req.XID,
+		To:       req.To,
+		Type:     "notification",
+		Message:  req.Message,
+		Template: req.Template,
+	}
+	return s.send(ctx, apiReq)
+}
+
+// SendReminder sends a WhatsApp reminder message (supports direct message or template, and optional scheduling).
+func (s *MessageService) SendReminder(ctx context.Context, req SendReminderRequest) (*MessageResponse, error) {
+	apiReq := MessageRequest{
+		XID:         req.XID,
+		To:          req.To,
+		Type:        "reminder",
+		Message:     req.Message,
+		Template:    req.Template,
+		ScheduledAt: req.ScheduledAt,
+	}
+	return s.send(ctx, apiReq)
+}
+
 func (s *MessageService) send(ctx context.Context, req MessageRequest) (*MessageResponse, error) {
 	bodyBytes, err := json.Marshal(req)
 	if err != nil {

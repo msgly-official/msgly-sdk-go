@@ -25,13 +25,14 @@ type MessageVariables struct {
 
 // MessageRequest represents the payload for sending a message.
 type MessageRequest struct {
-	XID       string            `json:"xid"`
-	To        string            `json:"to"`
-	Type      string            `json:"type"`
-	Message   string            `json:"message,omitempty"`
-	Template  *MessageTemplate  `json:"template,omitempty"`
-	Code      string            `json:"code,omitempty"`
-	Variables *MessageVariables `json:"variables,omitempty"`
+	XID         string            `json:"xid"`
+	To          string            `json:"to"`
+	Type        string            `json:"type"`
+	Message     string            `json:"message,omitempty"`
+	Template    *MessageTemplate  `json:"template,omitempty"`
+	Code        string            `json:"code,omitempty"`
+	Variables   *MessageVariables `json:"variables,omitempty"`
+	ScheduledAt *time.Time        `json:"scheduled_at,omitempty"`
 }
 
 type TemplatePayload = MessageTemplate
@@ -49,6 +50,23 @@ type SendSingleRequest struct {
 	XID     string
 	To      string
 	Message string
+}
+
+// SendNotificationRequest represents the request to send a notification message (hybrid: direct text or template).
+type SendNotificationRequest struct {
+	XID      string
+	To       string
+	Message  string           // Direct free text
+	Template *MessageTemplate // Or template with parameters
+}
+
+// SendReminderRequest represents the request to send a reminder message (hybrid: direct text or template, with optional scheduling).
+type SendReminderRequest struct {
+	XID         string
+	To          string
+	Message     string           // Direct free text
+	Template    *MessageTemplate // Or template with parameters
+	ScheduledAt *time.Time       // Optional scheduled send time (RFC3339)
 }
 
 // MessageResponse represents the response from the send message endpoint.
